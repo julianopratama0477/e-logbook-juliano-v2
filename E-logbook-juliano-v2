@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academic Report Portal - Juliano Pratama</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Outfit (Heading) & Plus Jakarta Sans (Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: {
+                            deep: '#070C18',      /* Dark Navy Base Background */
+                            card: '#0F1A30',      /* Surface Navy Card */
+                            lightCard: '#182747', /* Secondary Elevated Surface */
+                            border: '#23375F',    /* Soft Elegant Border */
+                            accent: '#2A4373'     /* Muted Accent */
+                        },
+                        champagne: {
+                            gold: '#E0BA68',      /* Gentle Warm Gold Accent */
+                            light: '#F5E6C8',     /* Subtle Highlight */
+                            dark: '#B8923E'       /* Darker Gold Hover */
+                        },
+                        gentle: {
+                            blue: '#4A82E8',      /* Gentle Bright Blue */
+                            cyan: '#38BDF8',      /* Soft Cyan */
+                            softWhite: '#F8FAFC'  /* Off-White Text */
+                        }
+                    },
+                    fontFamily: {
+                        heading: ['Outfit', 'sans-serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #070C18;
+            color: #F8FAFC;
+        }
+
+        /* Gentle Elegant Light Pattern Background */
+        .navy-ambient-bg {
+            background-color: #070C18;
+            background-image: 
+                radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.12) 0%, transparent 50%),
+                radial-gradient(circle at 85% 30%, rgba(224, 186, 104, 0.08) 0%, transparent 45%),
+                linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+        }
+
+        /* Glassmorphism Cards */
+        .gentle-card {
+            background: rgba(15, 26, 48, 0.88);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(35, 55, 95, 0.7);
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+        }
+
+        .gentle-card-hover {
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .gentle-card-hover:hover {
+            border-color: rgba(224, 186, 104, 0.5);
+            transform: translateY(-3px);
+            box-shadow: 0 16px 36px -12px rgba(224, 186, 104, 0.15);
+        }
+
+        /* Gentle Glows */
+        .glow-gold {
+            box-shadow: 0 0 20px rgba(224, 186, 104, 0.25);
+        }
+
+        .glow-blue {
+            box-shadow: 0 0 20px rgba(56, 189, 248, 0.2);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 7px;
+            height: 7px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #070C18;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #23375F;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #E0BA68;
+        }
+    </style>
+</head>
+<body class="navy-ambient-bg min-h-screen flex flex-col justify-between selection:bg-champagne-gold selection:text-navy-deep">
+
+    <!-- LOGIN SCREEN MODAL -->
+    <div id="login-screen" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-navy-deep/95 backdrop-blur-xl transition-all duration-500">
+        <div class="gentle-card max-w-md w-full rounded-3xl p-6 sm:p-8 relative overflow-hidden border border-champagne-gold/30 shadow-2xl">
+            
+            <!-- Soft Ambient Background Circles -->
+            <div class="absolute -right-16 -top-16 w-40 h-40 rounded-full bg-champagne-gold/10 blur-2xl pointer-events-none"></div>
+            <div class="absolute -left-16 -bottom-16 w-40 h-40 rounded-full bg-gentle-cyan/10 blur-2xl pointer-events-none"></div>
+
+            <div class="text-center mb-6">
+                <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-navy-lightCard border border-champagne-gold/40 text-champagne-gold mb-3 shadow-lg glow-gold">
+                    <i class="fa-solid fa-graduation-cap text-3xl"></i>
+                </div>
+                <h2 class="font-heading text-3xl font-bold tracking-tight text-white">PORTAL AKADEMIK</h2>
+                <p class="text-xs text-slate-300 mt-1">Laporan Kegiatan Perkuliahan Mahasiswa</p>
+            </div>
+
+            <!-- Login Form -->
+            <form id="login-form" onsubmit="handleLogin(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Nama Pengguna (Username)</label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-champagne-gold">
+                            <i class="fa-solid fa-user-gear"></i>
+                        </span>
+                        <input type="text" id="username" value="julianopratama47" required placeholder="Masukkan username..." 
+                            class="w-full pl-10 pr-4 py-3 bg-navy-deep/90 border border-navy-border rounded-xl text-white focus:outline-none focus:border-champagne-gold focus:ring-1 focus:ring-champagne-gold transition-all text-sm">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Kata Sandi (Password)</label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-champagne-gold">
+                            <i class="fa-solid fa-key"></i>
+                        </span>
+                        <input type="password" id="password" value="25091457036" required placeholder="Masukkan password..." 
+                            class="w-full pl-10 pr-4 py-3 bg-navy-deep/90 border border-navy-border rounded-xl text-white focus:outline-none focus:border-champagne-gold focus:ring-1 focus:ring-champagne-gold transition-all text-sm">
+                    </div>
+                </div>
+
+                <div class="bg-navy-lightCard/60 p-3 rounded-xl border border-navy-border/80 text-xs text-slate-300 flex items-center gap-2.5">
+                    <i class="fa-solid fa-circle-info text-champagne-gold text-lg shrink-0"></i>
+                    <div>
+                        <span>Kredensial Login: <strong class="text-white">julianopratama47</strong> | Sandi: <strong class="text-white">25091457036</strong></span>
+                    </div>
+                </div>
+
+                <button type="submit" 
+                    class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-champagne-gold via-amber-400 to-champagne-dark text-navy-deep font-bold tracking-wide shadow-lg hover:brightness-110 transition-all transform active:scale-98 flex items-center justify-center gap-2 cursor-pointer text-sm">
+                    <i class="fa-solid fa-right-to-bracket"></i>
+                    Masuk ke Portal Perkuliahan
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MAIN APP CONTAINER -->
+    <div id="main-app" class="hidden min-h-screen flex flex-col">
+        
+        <!-- HEADER NAVBAR -->
+        <header class="sticky top-0 z-40 bg-navy-deep/90 backdrop-blur-md border-b border-navy-border/80 px-4 sm:px-6 lg:px-8 py-3.5">
+            <div class="max-w-7xl mx-auto flex items-center justify-between">
+                
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-champagne-gold to-amber-300 flex items-center justify-center text-navy-deep font-bold shadow-md text-xl glow-gold">
+                        <i class="fa-solid fa-book-bookmark"></i>
+                    </div>
+                    <div>
+                        <span class="font-heading text-xl sm:text-2xl font-bold tracking-tight text-white leading-none block">ACADEMIC REPORT</span>
+                        <span class="text-[10px] text-champagne-gold uppercase tracking-widest font-semibold block mt-0.5">Portal Kegiatan Perkuliahan</span>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2.5">
+                    <!-- SINDIG UNESA DIRECT LINK BUTTON -->
+                    <a href="https://sindig.unesa.ac.id/?home=1" target="_blank" rel="noopener noreferrer" 
+                        class="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-champagne-gold/20 to-gentle-cyan/20 hover:from-champagne-gold/30 hover:to-gentle-cyan/30 text-champagne-gold border border-champagne-gold/40 text-xs font-bold flex items-center gap-2 transition-all cursor-pointer shadow-sm">
+                        <i class="fa-solid fa-globe text-gentle-cyan"></i>
+                        <span class="hidden md:inline">Akses</span> SINDIG UNESA
+                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px] opacity-70"></i>
+                    </a>
+
+                    <div class="hidden sm:flex items-center gap-2.5 bg-navy-card px-4 py-1.5 rounded-full border border-navy-border">
+                        <div class="w-7 h-7 rounded-full bg-champagne-gold text-navy-deep flex items-center justify-center font-bold text-xs">
+                            JP
+                        </div>
+                        <span id="nav-user-name" class="text-xs font-semibold text-slate-200">Juliano Pratama</span>
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    </div>
+
+                    <button onclick="handleLogout()" 
+                        class="bg-red-500/15 hover:bg-red-500/30 text-red-300 border border-red-500/30 px-3.5 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-2 transition-all cursor-pointer">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                        <span class="hidden sm:inline">Keluar</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- MAIN CONTENT AREA -->
+        <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-8">
+            
+            <!-- HERO WELCOME BANNER -->
+            <section class="gentle-card rounded-3xl p-6 sm:p-10 relative overflow-hidden border border-champagne-gold/30 shadow-2xl">
+                
+                <div class="absolute right-0 top-0 w-96 h-96 bg-gentle-cyan/10 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="absolute left-1/3 bottom-0 w-80 h-80 bg-champagne-gold/10 rounded-full blur-3xl pointer-events-none"></div>
+
+                <div class="relative z-10 max-w-3xl">
+                    <div class="flex flex-wrap items-center gap-2 mb-4">
+                        <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-navy-lightCard border border-champagne-gold/40 text-champagne-gold text-xs font-semibold">
+                            <i class="fa-solid fa-graduation-cap"></i> Semester Aktif • Portal Resmi Perkuliahan
+                        </span>
+
+                        <a href="https://sindig.unesa.ac.id/?home=1" target="_blank" rel="noopener noreferrer" 
+                            class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gentle-cyan/15 border border-gentle-cyan/40 text-gentle-cyan text-xs font-semibold hover:bg-gentle-cyan/30 transition-all">
+                            <i class="fa-solid fa-external-link text-[11px]"></i> SINDIG UNESA Direct Portal
+                        </a>
+                    </div>
+
+                    <!-- REQUIRED EXACT HEADING 1 -->
+                    <h1 class="font-heading text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white mb-3">
+                        Welcome <span class="text-transparent bg-clip-text bg-gradient-to-r from-champagne-gold via-amber-200 to-gentle-cyan">Juliano!</span>
+                    </h1>
+
+                    <p class="text-slate-300 text-xs sm:text-sm md:text-base leading-relaxed mb-6 font-normal">
+                        Selamat datang di portal pencatatan laporan kegiatan perkuliahan. Silakan kelola dan kirimkan ringkasan perkuliahan Anda secara terstruktur. Seluruh laporan dapat langsung dihubungkan ke email Dosen Pengampu atau Kaprodi secara otomatis.
+                    </p>
+
+                    <!-- DIRECT SINDIG UNESA BUTTON ACTION -->
+                    <div class="mb-6 flex flex-wrap gap-3">
+                        <a href="https://sindig.unesa.ac.id/?home=1" target="_blank" rel="noopener noreferrer" 
+                            class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl bg-gradient-to-r from-gentle-cyan via-sky-400 to-blue-600 text-navy-deep font-bold text-xs uppercase tracking-wider hover:brightness-110 transition-all shadow-lg glow-blue cursor-pointer">
+                            <i class="fa-solid fa-paper-plane text-sm"></i>
+                            Buka Link SINDIG UNESA
+                            <i class="fa-solid fa-arrow-up-right-from-square text-xs ml-1"></i>
+                        </a>
+                    </div>
+
+                    <!-- METRICS COUNTER CARDS -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
+                        <div class="bg-navy-deep/80 border border-navy-border p-3.5 rounded-2xl">
+                            <span class="text-[11px] text-slate-400 font-medium block">Total Laporan</span>
+                            <span id="stat-total-reports" class="text-2xl font-bold font-heading text-champagne-gold">0</span>
+                        </div>
+                        <div class="bg-navy-deep/80 border border-navy-border p-3.5 rounded-2xl">
+                            <span class="text-[11px] text-slate-400 font-medium block">Estimasi Jam</span>
+                            <span id="stat-total-hours" class="text-2xl font-bold font-heading text-gentle-cyan">0 Jam</span>
+                        </div>
+                        <div class="bg-navy-deep/80 border border-navy-border p-3.5 rounded-2xl">
+                            <span class="text-[11px] text-slate-400 font-medium block">Email Dispatched</span>
+                            <span id="stat-emails-sent" class="text-2xl font-bold font-heading text-emerald-400">0</span>
+                        </div>
+                        <div class="bg-navy-deep/80 border border-navy-border p-3.5 rounded-2xl">
+                            <span class="text-[11px] text-slate-400 font-medium block">Status Mahasiswa</span>
+                            <span class="text-xs font-bold font-heading text-emerald-400 tracking-wider uppercase block mt-1">Aktif Melapor</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- REPORT FORM & SIDEBAR CONNECTOR SECTION -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                
+                <!-- REPORT FORM CARD (6 MANDATORY POINTS) -->
+                <section class="lg:col-span-7 gentle-card rounded-3xl p-6 sm:p-8 border border-navy-border shadow-xl relative">
+                    <div class="flex items-center justify-between pb-4 border-b border-navy-border mb-6">
+                        <div>
+                            <h2 class="font-heading text-2xl sm:text-3xl font-bold text-white tracking-tight flex items-center gap-2.5">
+                                <i class="fa-solid fa-pen-clip text-champagne-gold"></i> Form Laporan Perkuliahan
+                            </h2>
+                            <p class="text-xs text-slate-400 mt-0.5">Isi seluruh 6 poin wajib laporan kegiatan perkuliahan</p>
+                        </div>
+                        <span class="px-3 py-1 rounded-full bg-navy-lightCard text-champagne-gold text-xs font-semibold border border-champagne-gold/30">
+                            Poin 1 - 6
+                        </span>
+                    </div>
+
+                    <!-- QUICK TEMPLATES -->
+                    <div class="mb-6 bg-navy-deep/80 p-3.5 rounded-2xl border border-navy-border">
+                        <span class="text-[11px] font-bold text-slate-300 uppercase tracking-wider block mb-2">
+                            <i class="fa-solid fa-bolt text-champagne-gold mr-1"></i> Quick Preset Template:
+                        </span>
+                        <div class="flex flex-wrap gap-2">
+                            <button type="button" onclick="applyTemplate('teori')" class="px-3 py-1.5 rounded-xl bg-navy-card border border-navy-border hover:border-champagne-gold text-xs text-slate-200 transition-all cursor-pointer">
+                                📚 Kuliah Teori
+                            </button>
+                            <button type="button" onclick="applyTemplate('praktikum')" class="px-3 py-1.5 rounded-xl bg-navy-card border border-navy-border hover:border-champagne-gold text-xs text-slate-200 transition-all cursor-pointer">
+                                💻 Praktikum Lab
+                            </button>
+                            <button type="button" onclick="applyTemplate('bimbingan')" class="px-3 py-1.5 rounded-xl bg-navy-card border border-navy-border hover:border-champagne-gold text-xs text-slate-200 transition-all cursor-pointer">
+                                🎓 Bimbingan Skripsi
+                            </button>
+                        </div>
+                    </div>
+
+                    <form id="report-form" onsubmit="submitReport(event)" class="space-y-4">
+                        
+                        <!-- POIN 1: TANGGAL -->
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1 flex items-center gap-1.5">
+                                <i class="fa-solid fa-calendar-day text-champagne-gold"></i> 1. Tanggal
+                            </label>
+                            <input type="date" id="input-tanggal" required 
+                                class="w-full px-4 py-3 bg-navy-deep/90 border border-navy-border rounded-xl text-white focus:outline-none focus:border-champagne-gold focus:ring-1 focus:ring-champagne-gold transition-all text-sm">
+                        </div>
+
+                        <!-- POIN 2: AKTIFITAS / KEGIATAN -->
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1 flex items-center gap-1.5">
+                                <i class="fa-solid fa-list-check text-champagne-gold"></i> 2. Aktifitas / Kegiatan
+                            </label>
+                            <input type="text" id="input-aktifitas" required placeholder="Contoh: Perkuliahan Pemrograman Web & Design / Diskusi Kelompok" 
+                                class="w-full px-4 py-3 bg-navy-deep/90 border border-navy-border rounded-xl text-white focus:outline-none focus:border-champagne-gold focus:ring-1 focus:ring-champagne-gold transition-all text-sm">
+                        </div>
+
+                        <!-- POIN 3: JAM -->
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1 flex items-center gap-1.5">
+                                <i class="fa-solid fa-clock text-champagne-gold"></i> 3. Jam
+                            </label>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <input type="text" id="input-jam" required placeholder="Contoh: 08:00 - 10:30 WIB" 
+                                    class="w-full px-4 py-3 bg-navy-deep/90 border border-navy-border rounded-xl text-white focus:outline-none focus:border-champagne-gold focus:ring-1 focus:ring-champagne-gold transition-all text-sm">
+                                <select id="input-durasi" class="w-full px-4 py-3 bg-navy-deep/90 border border-navy-border rounded-xl text-white focus:outline-none focus:border-champagne-gold transition-all text-sm">
+                                    <option value="1">Durasi: 1 Jam SKS</option>
+                                    <option value="2" selected>Durasi: 2 Jam SKS</option>
+                                    <option value="3">Durasi: 3 Jam SKS</option>
+                                    <option value="4">Durasi: 4+ Jam SKS</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- POIN 4: TUGAS -->
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1 flex items-center gap-1.5">
+                                <i class="fa-solid fa-bars-progress text-champagne-gold"></i> 4. Tugas
+                            </label>
+                            <input type="text" id="input-tugas" required placeholder="Contoh: Membuat Dashboard Web Laporan Kegiatan Perkuliahan" 
+                                class="w-full px-4 py-3 bg-navy-deep/90 border border-navy-border rounded-xl text-white focus:outline-none focus:border-champagne-gold focus:ring-1 focus:ring-champagne-gold transition-all text-sm">
+                        </div>
+
+                        <!-- POIN 5: DEADLINE (MANUAL SETTING) -->
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1 flex items-center gap-1.5">
+                                <i class="fa-solid fa-hourglass-half text-champagne-gold"></i> 5. Deadline (Dapat Diatur Manual)
+                            </label>
+                            <input type="datetime-local" id="input-deadline" required 
+                                class="w-full px-4 py-3 bg-navy-deep/90 border border-navy-border rounded-xl text-white focus:outline-none focus:border-champagne-gold focus:ring-1 focus:ring-champagne-gold transition-all text-sm">
+                            <span class="text-[10px] text-slate-400 mt-1 block">*Pilih tanggal dan jam tenggat pengumpulan tugas secara manual.</span>
+                        </div>
+
+                        <!-- POIN 6: KETERANGAN -->
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1 flex items-center gap-1.5">
+                                <i class="fa-solid fa-file-lines text-champagne-gold"></i> 6. Keterangan
+                            </label>
+                            <textarea id="input-keterangan" rows="3" required placeholder="Jelaskan detail ringkasan materi, progress pengerjaan tugas, kendala, atau catatan tambahan..." 
+                                class="w-full px-4 py-3 bg-navy-deep/90 border border-navy-border rounded-xl text-white focus:outline-none focus:border-champagne-gold focus:ring-1 focus:ring-champagne-gold transition-all text-sm resize-none"></textarea>
+                        </div>
+
+                        <!-- DESTINATION EMAIL INPUT -->
+                        <div class="pt-2 border-t border-navy-border/80">
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-gentle-cyan mb-1 flex items-center gap-1.5">
+                                <i class="fa-solid fa-paper-plane"></i> Email Tujuan (Dosen / Kaprodi)
+                            </label>
+                            <input type="email" id="input-email-tujuan" required value="dosen.pengampu@kampus.ac.id" placeholder="email.dosen@kampus.ac.id" 
+                                class="w-full px-4 py-3 bg-navy-deep/90 border border-gentle-cyan/40 rounded-xl text-white focus:outline-none focus:border-gentle-cyan focus:ring-1 focus:ring-gentle-cyan transition-all text-sm">
+                        </div>
+
+                        <!-- SUBMIT BUTTON -->
+                        <button type="submit" 
+                            class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-champagne-gold via-amber-300 to-champagne-dark text-navy-deep font-heading text-xl font-bold uppercase tracking-wide shadow-lg hover:brightness-110 transition-all flex items-center justify-center gap-2.5 cursor-pointer mt-2">
+                            <i class="fa-solid fa-paper-plane text-lg"></i>
+                            Kirim Laporan & Hubungkan ke Email
+                        </button>
+                    </form>
+                </section>
+
+                <!-- SIDEBAR EMAIL CONNECTOR INFO -->
+                <section class="lg:col-span-5 space-y-6">
+                    
+                    <!-- QUICK SINDIG LINK CARD -->
+                    <div class="gentle-card rounded-3xl p-6 border border-champagne-gold/30 shadow-xl relative overflow-hidden bg-gradient-to-br from-navy-card to-navy-lightCard">
+                        <div class="flex items-center gap-3.5 mb-3">
+                            <div class="w-12 h-12 rounded-2xl bg-champagne-gold/20 border border-champagne-gold/40 flex items-center justify-center text-champagne-gold text-2xl shadow-md glow-gold">
+                                <i class="fa-solid fa-building-columns"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-heading text-xl font-bold text-white">SINDIG UNESA Portal</h3>
+                                <p class="text-xs text-champagne-gold font-medium">Sistem Informasi Digital Kampus</p>
+                            </div>
+                        </div>
+
+                        <p class="text-xs text-slate-300 mb-4 leading-relaxed">
+                            Akses langsung layanan administrasi dan akademik SINDIG UNESA secara cepat melalui tautan resmi di bawah ini:
+                        </p>
+
+                        <a href="https://sindig.unesa.ac.id/?home=1" target="_blank" rel="noopener noreferrer" 
+                            class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-champagne-gold via-amber-300 to-champagne-dark text-navy-deep font-bold text-xs uppercase tracking-wider hover:brightness-110 transition-all flex items-center justify-center gap-2 shadow-md cursor-pointer">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            Kunjungi SINDIG UNESA
+                        </a>
+                    </div>
+
+                    <div class="gentle-card rounded-3xl p-6 border border-navy-border shadow-xl relative overflow-hidden">
+                        <div class="flex items-center gap-3.5 mb-4">
+                            <div class="w-12 h-12 rounded-2xl bg-gentle-cyan/15 border border-gentle-cyan/40 flex items-center justify-center text-gentle-cyan text-xl">
+                                <i class="fa-solid fa-envelope-open-text"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-heading text-2xl font-bold text-white leading-tight">Integrasi Email Direct</h3>
+                                <p class="text-xs text-gentle-cyan font-medium">Auto-Format Draft Surat Resmi</p>
+                            </div>
+                        </div>
+
+                        <p class="text-xs text-slate-300 mb-4 leading-relaxed">
+                            Setiap formulir laporan yang diisi oleh <strong class="text-white">Juliano Pratama</strong> akan dikonversi menjadi format surat resmi perkuliahan secara otomatis. Anda dapat langsung membukanya di aplikasi Email bawaan ponsel/laptop atau menyalin teksnya.
+                        </p>
+
+                        <div class="bg-navy-deep/90 rounded-2xl p-4 border border-navy-border text-xs space-y-2.5">
+                            <div class="flex justify-between text-slate-400 border-b border-navy-border/80 pb-2">
+                                <span>Pengirim:</span>
+                                <strong class="text-white">Juliano Pratama</strong>
+                            </div>
+                            <div class="flex justify-between text-slate-400 border-b border-navy-border/80 pb-2">
+                                <span>Subject Email:</span>
+                                <strong class="text-champagne-gold">Laporan Perkuliahan - Juliano</strong>
+                            </div>
+                            <div class="flex justify-between text-slate-400">
+                                <span>Status Koneksi:</span>
+                                <span class="text-emerald-400 font-bold flex items-center gap-1.5">
+                                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span> Siap Diteruskan
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- GENTLE MOTIVATIONAL CARD -->
+                    <div class="gentle-card rounded-3xl p-6 border border-champagne-gold/20 relative overflow-hidden">
+                        <div class="flex items-center gap-3 mb-3">
+                            <i class="fa-solid fa-quote-left text-2xl text-champagne-gold/50"></i>
+                            <h4 class="font-heading text-xl font-bold text-champagne-gold">Gentle Academic Note</h4>
+                        </div>
+                        <blockquote class="text-xs sm:text-sm text-slate-200 italic leading-relaxed">
+                            "Kedisiplinan dalam mencatat setiap kegiatan perkuliahan dan memperhatikan deadline adalah tangga awal menuju penyelesaian studi yang unggul dan elegan."
+                        </blockquote>
+                        <div class="mt-3 text-right text-xs font-semibold text-champagne-gold uppercase tracking-wider">— Academic Portal Juliano</div>
+                    </div>
+
+                </section>
+            </div>
+
+            <!-- HISTORY LOG & TABLE SECTION -->
+            <section class="gentle-card rounded-3xl p-6 sm:p-8 border border-navy-border shadow-2xl">
+                <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between pb-4 border-b border-navy-border mb-6 gap-4">
+                    <div>
+                        <h2 class="font-heading text-2xl sm:text-3xl font-bold text-white tracking-tight flex items-center gap-2.5">
+                            <i class="fa-solid fa-clock-rotate-left text-champagne-gold"></i> Riwayat Laporan Kegiatan
+                        </h2>
+                        <p class="text-xs text-slate-400 mt-0.5">Daftar laporan perkuliahan yang berhasil disimpan</p>
+                    </div>
+
+                    <div class="flex items-center gap-2 w-full sm:w-auto">
+                        <input type="text" id="search-report" oninput="filterReports()" placeholder="Cari laporan..." 
+                            class="px-3.5 py-2 bg-navy-deep border border-navy-border rounded-xl text-xs text-white focus:outline-none focus:border-champagne-gold w-full sm:w-48">
+                        
+                        <button onclick="exportToCSV()" class="px-3.5 py-2 rounded-xl bg-navy-lightCard border border-navy-border hover:border-champagne-gold text-xs font-semibold text-slate-200 flex items-center gap-1.5 transition-all whitespace-nowrap cursor-pointer">
+                            <i class="fa-solid fa-file-csv text-champagne-gold"></i> Export CSV
+                        </button>
+                        
+                        <button onclick="clearHistory()" title="Bersihkan Semua" class="px-3 py-2 rounded-xl bg-red-500/15 border border-red-500/30 hover:bg-red-500/30 text-xs font-semibold text-red-300 transition-all cursor-pointer">
+                            <i class="fa-solid fa-trash-can"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- TABLE & MOBILE CARDS CONTAINER -->
+                <div id="reports-container">
+                    <!-- Dynamic JavaScript Rendering -->
+                </div>
+            </section>
+
+        </main>
+
+        <!-- FOOTER -->
+        <footer class="mt-12 bg-navy-deep border-t border-navy-border/80 py-6 px-4 text-center text-xs text-slate-400">
+            <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-graduation-cap text-champagne-gold text-sm"></i>
+                    <span class="font-heading text-base font-bold text-white tracking-tight">Academic Portal Juliano</span>
+                    <span>— Laporan Kegiatan Perkuliahan</span>
+                </div>
+                <div>
+                    Desain Dark Navy, Elegan & Gentle • Optimal Mobile & Desktop
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- EMAIL DISPATCH MODAL -->
+    <div id="email-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+        <div class="gentle-card max-w-xl w-full rounded-3xl p-6 sm:p-8 border border-gentle-cyan/40 shadow-2xl relative">
+            
+            <button onclick="closeEmailModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white w-8 h-8 rounded-full bg-navy-deep flex items-center justify-center cursor-pointer">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="text-center mb-5">
+                <div class="w-16 h-16 rounded-2xl bg-gentle-cyan/20 border border-gentle-cyan/40 text-gentle-cyan flex items-center justify-center mx-auto mb-3 text-2xl shadow-lg">
+                    <i class="fa-solid fa-envelope-circle-check"></i>
+                </div>
+                <h3 class="font-heading text-2xl sm:text-3xl font-bold text-white tracking-tight">Draft Laporan Siap Dikirim!</h3>
+                <p class="text-xs text-slate-300 mt-1">Format email laporan kegiatan perkuliahan telah diproses.</p>
+            </div>
+
+            <div class="bg-navy-deep/95 rounded-2xl p-4 border border-navy-border max-h-60 overflow-y-auto text-xs font-mono text-slate-200 mb-6 whitespace-pre-wrap leading-relaxed select-all" id="email-preview-text">
+                <!-- Text populated dynamically -->
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <button onclick="openMailClient()" 
+                    class="py-3 px-4 rounded-xl bg-gradient-to-r from-gentle-cyan to-blue-600 text-navy-deep font-bold text-xs uppercase tracking-wider hover:brightness-110 transition-all flex items-center justify-center gap-2 cursor-pointer">
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    Buka Aplikasi Email
+                </button>
+                <button onclick="copyEmailBody()" 
+                    class="py-3 px-4 rounded-xl bg-navy-lightCard border border-champagne-gold text-champagne-gold hover:bg-champagne-gold hover:text-navy-deep font-bold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 cursor-pointer">
+                    <i class="fa-solid fa-copy"></i>
+                    Salin Teks Laporan
+                </button>
+            </div>
+            
+            <button onclick="closeEmailModal()" class="w-full mt-3 py-2 text-center text-xs text-slate-400 hover:text-white cursor-pointer">
+                Tutup Jendela Pop-up
+            </button>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION CONTAINER -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <script>
+        // Default App State
+        let currentUser = null;
+        let reports = [];
+        let activeEmailData = null;
+
+        // Sample initial default data matching Juliano's structure
+        const defaultReports = [
+            {
+                id: 1,
+                tanggal: '2026-07-31',
+                aktifitas: 'Praktikum Pemrograman Web & Responsive Design',
+                jam: '08:00 - 11:30 WIB (3 Jam SKS)',
+                tugas: 'Membuat Portal Laporan Kegiatan Perkuliahan Juliano Pratama',
+                deadline: '2026-08-02T23:59',
+                keterangan: 'Mengembangkan layout mobile-responsive bertema Dark Navy, menerapkan formulir 6 poin kegiatan, dan menguji integrasi draft email.',
+                emailTujuan: 'dosen.pengampu@kampus.ac.id',
+                createdAt: new Date('2026-07-31T11:30:00').toISOString()
+            },
+            {
+                id: 2,
+                tanggal: '2026-07-30',
+                aktifitas: 'Kuliah Teori Kecerdasan Buatan & Sistem Pakar',
+                jam: '13:00 - 15:30 WIB (2 Jam SKS)',
+                tugas: 'Analisis Arsitektur Neural Network',
+                deadline: '2026-08-05T17:00',
+                keterangan: 'Mempelajari konsep dasar AI, mendiskusikan studi kasus klasifikasi data, serta menyusun ringkasan materi perkuliahan.',
+                emailTujuan: 'kaprodi.informatika@kampus.ac.id',
+                createdAt: new Date('2026-07-30T15:30:00').toISOString()
+            }
+        ];
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('input-tanggal').value = today;
+
+            // Set default deadline to tomorrow 23:59
+            const tomorrow = new Date();
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            const tomorrowStr = tomorrow.toISOString().slice(0, 16);
+            document.getElementById('input-deadline').value = tomorrowStr;
+
+            reports = [...defaultReports];
+        });
+
+        /* LOGIN HANDLER - VALIDATES JULIANO'S CREDENTIALS */
+        function handleLogin(e) {
+            e.preventDefault();
+            const usernameInput = document.getElementById('username').value.trim();
+            const passwordInput = document.getElementById('password').value.trim();
+
+            if (usernameInput === 'julianopratama47' && passwordInput === '25091457036') {
+                currentUser = {
+                    name: 'Juliano Pratama',
+                    username: usernameInput
+                };
+                showToast('Login Berhasil! Selamat datang Juliano.', 'success');
+                renderApp();
+            } else {
+                showToast('Username atau password salah! Gunakan julianopratama47 / 25091457036', 'error');
+            }
+        }
+
+        function handleLogout() {
+            currentUser = null;
+            document.getElementById('login-screen').classList.remove('hidden');
+            document.getElementById('main-app').classList.add('hidden');
+            showToast('Anda telah keluar dari portal.', 'info');
+        }
+
+        function renderApp() {
+            document.getElementById('login-screen').classList.add('hidden');
+            document.getElementById('main-app').classList.remove('hidden');
+
+            renderReports(reports);
+            updateStats();
+        }
+
+        function applyTemplate(type) {
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('input-tanggal').value = today;
+
+            if (type === 'teori') {
+                document.getElementById('input-aktifitas').value = 'Kuliah Teori Pemrograman & Arsitektur Perangkat Lunak';
+                document.getElementById('input-jam').value = '08:00 - 10:30 WIB';
+                document.getElementById('input-durasi').value = '2';
+                document.getElementById('input-tugas').value = 'Rangkuman Paper Arsitektur Software';
+                document.getElementById('input-keterangan').value = 'Mengikuti penjelasan dosen mengenai pola desain software, mencatat poin penting, dan aktif bertanya pada sesi tanya jawab.';
+            } else if (type === 'praktikum') {
+                document.getElementById('input-aktifitas').value = 'Praktikum Lab Pemrograman Frontend & Framework';
+                document.getElementById('input-jam').value = '10:30 - 13:00 WIB';
+                document.getElementById('input-durasi').value = '3';
+                document.getElementById('input-tugas').value = 'Implementasi Modul Web UI Responsive';
+                document.getElementById('input-keterangan').value = 'Menyelesaikan latihan praktikum frontend, menguji tampilan pada layar ponsel, dan melakukan debugging code.';
+            } else if (type === 'bimbingan') {
+                document.getElementById('input-aktifitas').value = 'Bimbingan Tugas Akhir / Skripsi';
+                document.getElementById('input-jam').value = '14:00 - 15:30 WIB';
+                document.getElementById('input-durasi').value = '2';
+                document.getElementById('input-tugas').value = 'Revisi Bab 3 Metodologi Penelitian';
+                document.getElementById('input-keterangan').value = 'Mendiskusikan instrumen pengujian dan diagram alir sistem bersama dosen pembimbing.';
+            }
+            showToast('Template preset diisikan ke form!', 'info');
+        }
+
+        function submitReport(e) {
+            e.preventDefault();
+
+            const tanggal = document.getElementById('input-tanggal').value;
+            const aktifitas = document.getElementById('input-aktifitas').value.trim();
+            const jam = document.getElementById('input-jam').value.trim();
+            const durasi = document.getElementById('input-durasi').value;
+            const tugas = document.getElementById('input-tugas').value.trim();
+            const deadline = document.getElementById('input-deadline').value;
+            const keterangan = document.getElementById('input-keterangan').value.trim();
+            const emailTujuan = document.getElementById('input-email-tujuan').value.trim();
+
+            const newReport = {
+                id: Date.now(),
+                tanggal,
+                aktifitas,
+                jam: `${jam} (${durasi} Jam SKS)`,
+                tugas,
+                deadline,
+                keterangan,
+                emailTujuan,
+                createdAt: new Date().toISOString()
+            };
+
+            reports.unshift(newReport);
+            renderReports(reports);
+            updateStats();
+
+            activeEmailData = newReport;
+            showEmailModal(newReport);
+
+            // Reset Form fields
+            document.getElementById('input-aktifitas').value = '';
+            document.getElementById('input-tugas').value = '';
+            document.getElementById('input-keterangan').value = '';
+
+            showToast('Laporan kegiatan perkuliahan berhasil disimpan!', 'success');
+        }
+
+        function generateEmailText(report) {
+            const formattedDeadline = report.deadline ? new Date(report.deadline).toLocaleString('id-ID', { dateStyle: 'full', timeStyle: 'short' }) : '-';
+
+            return `Yth. Dosen / Kaprodi Pengampu Perkuliahan,
+
+Berikut disampaikan Laporan Kegiatan Perkuliahan Mahasiswa:
+
+==================================================
+LAPORAN KEGIATAN PERKULIAHAN
+==================================================
+Nama Mahasiswa : Juliano Pratama (julianopratama47)
+
+1. Tanggal            : ${report.tanggal}
+2. Aktifitas/Kegiatan : ${report.aktifitas}
+3. Jam                : ${report.jam}
+4. Tugas              : ${report.tugas}
+5. Deadline           : ${formattedDeadline}
+6. Keterangan         :
+${report.keterangan}
+
+==================================================
+Dikirimkan melalui Academic Report Portal Juliano.
+Salam hormat,
+Juliano Pratama`;
+        }
+
+        function showEmailModal(report) {
+            const emailText = generateEmailText(report);
+            document.getElementById('email-preview-text').textContent = emailText;
+            document.getElementById('email-modal').classList.remove('hidden');
+        }
+
+        function closeEmailModal() {
+            document.getElementById('email-modal').classList.add('hidden');
+        }
+
+        function openMailClient() {
+            if (!activeEmailData) return;
+            
+            const subject = encodeURIComponent(`Laporan Perkuliahan - Juliano Pratama (${activeEmailData.tanggal})`);
+            const body = encodeURIComponent(generateEmailText(activeEmailData));
+            const mailtoUrl = `mailto:${activeEmailData.emailTujuan}?subject=${subject}&body=${body}`;
+
+            window.location.href = mailtoUrl;
+            showToast('Membuka aplikasi Email...', 'info');
+        }
+
+        function copyEmailBody() {
+            if (!activeEmailData) return;
+            const text = generateEmailText(activeEmailData);
+            
+            const dummy = document.createElement("textarea");
+            document.body.appendChild(dummy);
+            dummy.value = text;
+            dummy.select();
+            document.execCommand("copy");
+            document.body.removeChild(dummy);
+
+            showToast('Teks laporan disalin ke clipboard!', 'success');
+        }
+
+        function triggerDirectEmail(id) {
+            const report = reports.find(r => r.id === id);
+            if (report) {
+                activeEmailData = report;
+                showEmailModal(report);
+            }
+        }
+
+        function filterReports() {
+            const query = document.getElementById('search-report').value.toLowerCase();
+            const filtered = reports.filter(r => 
+                r.aktifitas.toLowerCase().includes(query) ||
+                r.tugas.toLowerCase().includes(query) ||
+                r.keterangan.toLowerCase().includes(query) ||
+                r.tanggal.includes(query)
+            );
+            renderReports(filtered);
+        }
+
+        function deleteReport(id) {
+            reports = reports.filter(r => r.id !== id);
+            renderReports(reports);
+            updateStats();
+            showToast('Laporan berhasil dihapus.', 'info');
+        }
+
+        function renderReports(itemsToRender) {
+            const container = document.getElementById('reports-container');
+
+            if (itemsToRender.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-12 border border-dashed border-navy-border rounded-2xl">
+                        <i class="fa-solid fa-folder-open text-3xl text-slate-500 mb-2 block"></i>
+                        <p class="text-slate-400 font-medium text-sm">Belum ada laporan kegiatan yang tersimpan.</p>
+                        <p class="text-xs text-slate-500 mt-1">Gunakan formulir di atas untuk mencatat kegiatan perkuliahan.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            // MOBILE CARDS VIEW (Optimized for Smartphone Screens)
+            let html = `<div class="space-y-4 md:hidden">`;
+
+            itemsToRender.forEach((item) => {
+                const deadlineFormatted = item.deadline ? new Date(item.deadline).toLocaleString('id-ID', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : '-';
+
+                html += `
+                    <div class="bg-navy-deep/90 rounded-2xl p-4 border border-navy-border shadow-md space-y-3">
+                        <div class="flex items-center justify-between border-b border-navy-border pb-2">
+                            <span class="px-2.5 py-0.5 rounded-full bg-navy-lightCard text-champagne-gold text-xs font-bold border border-champagne-gold/30">
+                                <i class="fa-regular fa-calendar-check mr-1"></i> ${item.tanggal}
+                            </span>
+                            <span class="text-xs text-gentle-cyan font-semibold flex items-center gap-1">
+                                <i class="fa-solid fa-clock"></i> ${item.jam}
+                            </span>
+                        </div>
+
+                        <div>
+                            <h4 class="font-bold text-white text-sm leading-snug">${item.aktifitas}</h4>
+                            <p class="text-xs text-amber-300 font-semibold mt-1">
+                                <i class="fa-solid fa-bars-progress text-champagne-gold mr-1"></i> Tugas: ${item.tugas}
+                            </p>
+                        </div>
+
+                        <div class="flex items-center gap-2 text-xs bg-navy-card/80 p-2 rounded-xl border border-navy-border/80">
+                            <i class="fa-solid fa-hourglass-half text-amber-400"></i>
+                            <span class="text-slate-400">Deadline:</span>
+                            <strong class="text-white">${deadlineFormatted}</strong>
+                        </div>
+
+                        <div class="bg-navy-card/50 p-3 rounded-xl border border-navy-border/60 text-xs text-slate-300 leading-relaxed">
+                            <strong>Keterangan:</strong> ${item.keterangan}
+                        </div>
+
+                        <div class="flex items-center justify-between pt-1 text-xs">
+                            <span class="text-slate-400 truncate max-w-[150px]">
+                                <i class="fa-solid fa-at text-gentle-cyan"></i> ${item.emailTujuan}
+                            </span>
+                            <div class="flex items-center gap-2">
+                                <button onclick="triggerDirectEmail(${item.id})" class="px-3 py-1.5 rounded-xl bg-gentle-cyan/20 text-gentle-cyan border border-gentle-cyan/40 font-bold transition-all hover:bg-gentle-cyan/30 cursor-pointer">
+                                    <i class="fa-solid fa-envelope"></i> Kirim
+                                </button>
+                                <button onclick="deleteReport(${item.id})" title="Hapus" class="px-2.5 py-1.5 rounded-xl bg-red-500/15 text-red-300 border border-red-500/30 hover:bg-red-500/30 cursor-pointer">
+                                    <i class="fa-solid fa-trash-can"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            html += `</div>`;
+
+            // DESKTOP TABLE VIEW
+            html += `
+                <div class="hidden md:block overflow-x-auto rounded-2xl border border-navy-border">
+                    <table class="w-full text-left text-xs text-slate-300">
+                        <thead class="bg-navy-deep text-champagne-gold uppercase font-heading text-sm tracking-wide border-b border-navy-border">
+                            <tr>
+                                <th class="py-3.5 px-4">1. Tanggal</th>
+                                <th class="py-3.5 px-4">2. Aktifitas</th>
+                                <th class="py-3.5 px-4">3. Jam</th>
+                                <th class="py-3.5 px-4">4. Tugas</th>
+                                <th class="py-3.5 px-4">5. Deadline</th>
+                                <th class="py-3.5 px-4">6. Keterangan</th>
+                                <th class="py-3.5 px-4 text-center">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-navy-border bg-navy-card/40">
+            `;
+
+            itemsToRender.forEach((item) => {
+                const deadlineFormatted = item.deadline ? new Date(item.deadline).toLocaleString('id-ID', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : '-';
+
+                html += `
+                    <tr class="hover:bg-navy-deep/80 transition-colors">
+                        <td class="py-3.5 px-4 font-semibold text-white whitespace-nowrap">${item.tanggal}</td>
+                        <td class="py-3.5 px-4 font-medium text-slate-100 max-w-[160px]">${item.aktifitas}</td>
+                        <td class="py-3.5 px-4 text-gentle-cyan font-medium whitespace-nowrap">${item.jam}</td>
+                        <td class="py-3.5 px-4 text-amber-300 font-medium max-w-[150px]">${item.tugas}</td>
+                        <td class="py-3.5 px-4 text-champagne-gold font-medium whitespace-nowrap">${deadlineFormatted}</td>
+                        <td class="py-3.5 px-4 text-slate-300 max-w-[200px] truncate" title="${item.keterangan}">${item.keterangan}</td>
+                        <td class="py-3.5 px-4 text-center whitespace-nowrap">
+                            <div class="flex items-center justify-center gap-1.5">
+                                <button onclick="triggerDirectEmail(${item.id})" 
+                                    class="px-3 py-1.5 rounded-xl bg-gentle-cyan/20 hover:bg-gentle-cyan/35 text-gentle-cyan border border-gentle-cyan/40 font-bold transition-all flex items-center gap-1.5 cursor-pointer">
+                                    <i class="fa-solid fa-envelope"></i>
+                                    Email
+                                </button>
+                                <button onclick="deleteReport(${item.id})" title="Hapus Laporan"
+                                    class="px-2.5 py-1.5 rounded-xl bg-red-500/15 hover:bg-red-500/30 text-red-300 border border-red-500/30 transition-all cursor-pointer">
+                                    <i class="fa-solid fa-trash-can"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            });
+
+            html += `
+                        </tbody>
+                    </table>
+                </div>
+            `;
+
+            container.innerHTML = html;
+        }
+
+        function updateStats() {
+            document.getElementById('stat-total-reports').textContent = reports.length;
+            let estimatedHours = reports.length * 2.5; 
+            document.getElementById('stat-total-hours').textContent = `${estimatedHours} Jam`;
+            document.getElementById('stat-emails-sent').textContent = reports.length;
+        }
+
+        function clearHistory() {
+            if (reports.length === 0) return;
+            reports = [];
+            renderReports(reports);
+            updateStats();
+            showToast('Riwayat laporan telah dibersihkan.', 'info');
+        }
+
+        function exportToCSV() {
+            if (reports.length === 0) {
+                showToast('Tidak ada data laporan untuk di-export!', 'error');
+                return;
+            }
+
+            let csvContent = "\uFEFFTanggal,Aktifitas,Jam,Tugas,Deadline,Keterangan,EmailTujuan\n";
+            reports.forEach(r => {
+                const row = `"${r.tanggal}","${r.aktifitas.replace(/"/g, '""')}","${r.jam}","${r.tugas.replace(/"/g, '""')}","${r.deadline}","${r.keterangan.replace(/"/g, '""')}","${r.emailTujuan}"`;
+                csvContent += row + "\n";
+            });
+
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement("a");
+            link.setAttribute("href", url);
+            link.setAttribute("download", `Laporan_Perkuliahan_Juliano_${new Date().toISOString().split('T')[0]}.csv`);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+
+            showToast('File CSV berhasil diunduh!', 'success');
+        }
+
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+
+            let bgColor = 'bg-navy-card border-champagne-gold text-white';
+            let icon = 'fa-circle-info text-champagne-gold';
+
+            if (type === 'success') {
+                bgColor = 'bg-emerald-950/90 border-emerald-500 text-emerald-100';
+                icon = 'fa-circle-check text-emerald-400';
+            } else if (type === 'error') {
+                bgColor = 'bg-red-950/90 border-red-500 text-red-100';
+                icon = 'fa-circle-exclamation text-red-400';
+            }
+
+            toast.className = `flex items-center gap-3 px-4 py-3 rounded-2xl border ${bgColor} shadow-2xl backdrop-blur-md text-xs font-semibold transform transition-all duration-300 pointer-events-auto opacity-0 translate-y-2`;
+            toast.innerHTML = `
+                <i class="fa-solid ${icon} text-base"></i>
+                <span>${message}</span>
+            `;
+
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.classList.remove('opacity-0', 'translate-y-2');
+            }, 10);
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+    </script>
+</body>
+</html>
